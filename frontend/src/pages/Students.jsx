@@ -8,7 +8,7 @@ function Students() {
   const [age, setAge] = useState("");
   const [grade, setGrade] = useState("");
 
-  const API = "http://localhost:5000/students";
+  const API = "https://student-management-backend-71lj.onrender.com/students";
 
   const getStudents = async () => {
     const res = await axios.get(API);

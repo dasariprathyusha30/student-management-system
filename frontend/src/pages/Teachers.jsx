@@ -8,7 +8,7 @@ function Teachers() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
 
-  const API = "http://localhost:5000/teachers";
+  const API = "https://student-management-backend-71lj.onrender.com/teachers";
 
   const getTeachers = async () => {
     const res = await axios.get(API);

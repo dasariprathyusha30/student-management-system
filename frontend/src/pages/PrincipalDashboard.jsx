@@ -18,7 +18,7 @@ function PrincipalDashboard() {
   const fetchDashboardData = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5000/principals/dashboard"
+        "https://student-management-backend-71lj.onrender.com/principals/dashboard"
       );
 
       setTeachers(response.data.teachers || []);
