@@ -30,6 +30,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // Add Teacher
+// Add Teacher
 router.post("/", async (req, res) => {
   try {
     const { name, email, subject } = req.body;
@@ -42,9 +43,20 @@ router.post("/", async (req, res) => {
       [name, email, subject]
     );
 
-    res.json(result.rows[0]);
+    res.status(201).json(result.rows[0]);
+
   } catch (err) {
     console.log(err);
+
+    if (err.code === "23505") {
+      return res.status(400).json({
+        message: "Teacher email already exists"
+      });
+    }
+
+    res.status(500).json({
+      message: "Server Error"
+    });
   }
 });
 
